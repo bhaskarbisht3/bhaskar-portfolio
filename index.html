@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, responsive student portfolio website.">
+  <title>Bhaskar | Student Portfolio</title>
+  <style>
+    :root {
+      --navy: #14213d;
+      --blue: #3157d5;
+      --pale: #eef3ff;
+      --ink: #263247;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: var(--ink);
+      background: #f8faff;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 90%); margin: auto; }
+    header {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid #e5eaf4;
+      position: sticky; top: 0; z-index: 10;
+    }
+    nav {
+      min-height: 72px; display: flex; justify-content: space-between;
+      align-items: center; gap: 20px;
+    }
+    .logo { color: var(--navy); font-weight: 800; font-size: 1.35rem; }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 25px; list-style: none; color: #475569; font-size: .95rem; }
+    .nav-links a:hover { color: var(--blue); }
+    .hero { padding: 86px 0 78px; background: linear-gradient(135deg, #eef3ff, #fff 65%); }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 45px; align-items: center; }
+    .eyebrow { color: var(--blue); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; }
+    h1 { color: var(--navy); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; margin: 14px 0 18px; }
+    h1 span { color: var(--blue); }
+    .intro { color: var(--muted); max-width: 610px; font-size: 1.08rem; }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 9px; font-weight: 700; }
+    .btn-primary { background: var(--blue); color: white; }
+    .btn-outline { border: 1px solid #cbd5e1; color: var(--navy); background: white; }
+    .profile-card {
+      background: white; border: 1px solid #e3e9f5; border-radius: 22px;
+      padding: 30px; box-shadow: 0 18px 45px rgba(20,33,61,.08); text-align: center;
+    }
+    .avatar {
+      width: 132px; height: 132px; margin: 0 auto 18px; border-radius: 50%;
+      display: grid; place-items: center; color: white; font-size: 3rem; font-weight: 800;
+      background: linear-gradient(135deg, #3157d5, #7b9aff);
+    }
+    .profile-card h2 { color: var(--navy); font-size: 1.35rem; }
+    .profile-card p { color: var(--muted); margin-top: 5px; }
+    section { padding: 70px 0; }
+    .section-title { text-align: center; color: var(--navy); font-size: 2rem; margin-bottom: 10px; }
+    .section-subtitle { text-align: center; color: var(--muted); margin: 0 auto 35px; max-width: 620px; }
+    .about-box, .skill-card, .project-card, .contact-box {
+      background: white; border: 1px solid #e5eaf4; border-radius: 16px;
+      padding: 26px; box-shadow: 0 8px 24px rgba(20,33,61,.04);
+    }
+    .about-box p { color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card h3 { color: var(--navy); margin-bottom: 7px; }
+    .skill-card p { color: var(--muted); font-size: .95rem; }
+    .skill-tag {
+      display: inline-block; margin-top: 15px; padding: 6px 11px; border-radius: 20px;
+      background: var(--pale); color: var(--blue); font-size: .82rem; font-weight: 700;
+    }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card h3 { color: var(--navy); margin-bottom: 8px; }
+    .project-card p { color: var(--muted); }
+    .project-card small { display: inline-block; margin-top: 14px; color: var(--blue); font-weight: 700; }
+    .contact-box { text-align: center; }
+    .contact-box p { color: var(--muted); margin: 8px 0 18px; }
+    footer { background: var(--navy); color: #dbe5ff; text-align: center; padding: 22px 10px; font-size: .9rem; }
+    @media (max-width: 720px) {
+      nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 15px; flex-wrap: wrap; }
+      .hero { padding: 58px 0; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .profile-card { max-width: 360px; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">Bhaskar<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Student • Aspiring Web Developer</p>
+          <h1>Hello, I'm <span>Bhaskar</span></h1>
+          <p class="intro">I am a Computer Science diploma student learning front-end web development. I enjoy creating clean, simple and responsive websites using HTML and CSS.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">View My Work</a>
+            <a class="btn btn-outline" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="profile-card">
+          <div class="avatar" aria-label="Initial B">B</div>
+          <h2>Bhaskar</h2>
+          <p>Computer Science Student</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">A little introduction</p>
+        <div class="about-box">
+          <p>I am currently pursuing a Diploma in Computer Science. I am building my skills in web development and practising by creating small web projects. My goal is to become a front-end developer and keep improving through learning and hands-on work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:#f0f4ff">
+      <div class="container">
+        <h2 class="section-title">My Skills</h2>
+        <p class="section-subtitle">Technologies I am learning and practising</p>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>HTML5</h3>
+            <p>Creating page structure with semantic HTML elements.</p>
+            <span class="skill-tag">Structure</span>
+          </article>
+          <article class="skill-card">
+            <h3>CSS3</h3>
+            <p>Styling pages with layouts, spacing, colours and typography.</p>
+            <span class="skill-tag">Design</span>
+          </article>
+          <article class="skill-card">
+            <h3>Responsive Design</h3>
+            <p>Using flexible layouts and media queries for mobile screens.</p>
+            <span class="skill-tag">Mobile-friendly</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">My Projects</h2>
+        <p class="section-subtitle">Practice work and learning projects</p>
+        <div class="project-grid">
+          <article class="project-card">
+            <h3>Personal Portfolio Website</h3>
+            <p>A responsive portfolio page introducing my background, skills and project work. Built with HTML and CSS.</p>
+            <small>HTML5 • CSS3</small>
+          </article>
+          <article class="project-card">
+            <h3>Responsive Landing Page</h3>
+            <p>A practice landing page with a navigation bar, content sections and a layout that adapts to smaller screens.</p>
+            <small>HTML5 • CSS3 • Media Queries</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="background:#f0f4ff">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">Let's connect</p>
+        <div class="contact-box">
+          <h3>Thank you for visiting my portfolio!</h3>
+          <p>Add your own email address or professional profile link here before publishing.</p>
+          <a class="btn btn-primary" href="mailto:your-email@example.com">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Bhaskar. Student Portfolio — created for learning and practice.</p>
+  </footer>
+</body>
+</html>
